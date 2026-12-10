@@ -189,6 +189,7 @@
       wireLandingButtons();
       showLanding();
       if (typeof window.mountThemeToggles === 'function') window.mountThemeToggles();
+      if (typeof window.applyHeroIcons === 'function') window.applyHeroIcons(document);
       return;
     }
     try {
@@ -214,6 +215,7 @@
     wireLandingButtons();
     showLanding();
     if (typeof window.mountThemeToggles === 'function') window.mountThemeToggles();
+    if (typeof window.applyHeroIcons === 'function') window.applyHeroIcons(document);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', injectOriginalLanding);
