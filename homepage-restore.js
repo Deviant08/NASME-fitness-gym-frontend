@@ -92,7 +92,14 @@
     });
   }
 
+  function removeTickerBar() {
+    document.querySelectorAll('.ticker-bar, #ticker').forEach(function (el) {
+      el.remove();
+    });
+  }
+
   function wireLandingButtons() {
+    removeTickerBar();
     applyStaffAccess();
     useSingleLoginSection();
     scrubPoolCopy();
@@ -198,6 +205,8 @@
             if (desc) desc.textContent = 'Heavy bags, pads, and coach-led sessions for cardio, coordination, and confidence.';
           }
         });
+        // Remove ticker before inserting
+        landing.querySelectorAll('.ticker-bar, #ticker').forEach(function (el) { el.remove(); });
         current.replaceWith(landing);
       }
     } catch (e) {}

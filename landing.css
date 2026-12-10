@@ -19,10 +19,14 @@ html, body {
   align-items: stretch;
 }
 
-#landing-page .ticker-bar {
-  width: 100%;
-  max-width: 100%;
-  margin: 0;
+/* Ticker bar removed per request */
+.ticker-bar,
+#ticker {
+  display: none !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
 
 #landing-page header.hero,
@@ -123,7 +127,7 @@ html[data-theme="light"] header.hero {
     linear-gradient(120deg, rgba(242,242,248,0.62) 0%, rgba(89,10,10,0.42) 55%, rgba(26,26,80,0.32) 100%),
     url(https://i.pinimg.com/736x/ce/b4/1d/ceb41df7737b5918904522051f1f56f5.jpg) !important;
 }
-html[data-theme="light"] .ticker-bar { background: var(--surface); color: var(--text-dim); border-bottom: 1px solid var(--border); }
+html[data-theme="light"] .ticker-bar { display: none !important; }
 html[data-theme="light"] .nav_bar { background: rgba(242,242,248,0.92); border-color: var(--border); color: var(--text); backdrop-filter: blur(10px); }
 html[data-theme="light"] .nav_links a,
 html[data-theme="light"] .gym-name-nav { color: var(--text); }
