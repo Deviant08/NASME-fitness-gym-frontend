@@ -1,6 +1,6 @@
 /* NASME GYM — login, staff, archive, member form/preview/edit */
 (function () {
-  var API_ROOT = 'https://nasme-fitness-gym-backend-production.up.railway.app/api/';
+  var API_ROOT = 'https://nasme-fitness-gym-backend.onrender.com/api/';
   var editingId = null;
 
   function $(id) { return document.getElementById(id); }
@@ -21,7 +21,7 @@
     if (body && method !== 'GET') opts.body = JSON.stringify(body);
     var res;
     try { res = await fetch(url, opts); }
-    catch (e) { throw new Error('Cannot reach the backend. Check that Railway is live.'); }
+    catch (e) { throw new Error('Cannot reach the backend. Check that the backend is live.'); }
     var raw = await res.text();
     var json = {};
     try { json = raw ? JSON.parse(raw) : {}; }
