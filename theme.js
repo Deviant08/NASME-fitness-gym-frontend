@@ -1,5 +1,4 @@
 /* NASME GYM — light / dark theme */
-(function () {
   var KEY = 'nasme-theme';
 
   function preferred() {
@@ -100,4 +99,5 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountThemeToggles);
   else mountThemeToggles();
-})();
+
+export { mountThemeToggles, apply as setNasmeTheme };

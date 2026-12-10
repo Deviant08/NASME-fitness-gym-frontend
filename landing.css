@@ -123,16 +123,16 @@ header.hero {
 .equip-meta, .equip-status { color: var(--text-dim); font-size: 1.2rem; margin-top: .3rem; }
 
 /* Light mode landing overrides */
+/* !important: pinned style.css paints the hero with a dark gradient image.
+   This sheet cannot edit that file, and background-size on the hero above is already !important. */
 html[data-theme="light"] #landing-page header.hero,
 html[data-theme="light"] header.hero {
-  background-image:
-    linear-gradient(120deg, rgba(242,242,248,0.62) 0%, rgba(89,10,10,0.42) 55%, rgba(26,26,80,0.32) 100%),
-    url(https://i.pinimg.com/736x/ce/b4/1d/ceb41df7737b5918904522051f1f56f5.jpg) !important;
+  background-image: var(--hero-overlay), url(https://i.pinimg.com/736x/ce/b4/1d/ceb41df7737b5918904522051f1f56f5.jpg) !important;
 }
 html[data-theme="light"] .ticker-bar,
 html[data-theme="light"] .float-cta,
 html[data-theme="light"] #float-cta { display: none !important; }
-html[data-theme="light"] .nav_bar { background: rgba(242,242,248,0.92); border-color: var(--border); color: var(--text); backdrop-filter: blur(10px); }
+html[data-theme="light"] .nav_bar { background: rgba(229,229,242,0.92); border-color: var(--border); color: var(--text); backdrop-filter: blur(10px); }
 html[data-theme="light"] .nav_links a,
 html[data-theme="light"] .gym-name-nav { color: var(--text); }
 html[data-theme="light"] .admin-entry p { color: var(--text-dim); }
@@ -149,3 +149,41 @@ html[data-theme="light"] #landing-page .nav-cta-group { display: flex; align-ite
 a.hi-link { display: inline-flex; align-items: center; gap: 0.45rem; }
 a.hi-link .hi { width: 1.05em; height: 1.05em; flex: 0 0 auto; }
 .equip-photo .hi { width: 36px; height: 36px; color: #fff; filter: drop-shadow(0 2px 6px rgba(0,0,0,.45)); }
+
+/* Pinned stylesheet sets these to var(--text) or a fixed white. Later rule, same specificity, so light mode keeps readable text on maroon. */
+.btn-maroon,
+.login-btn,
+.mob-trial-btn,
+.testi-avatar {
+  color: var(--on-brand);
+}
+
+/* Dark values of --brand-grad-a/b are the old maroon-dim and navy, so dark mode does not shift. */
+.admin-entry,
+.entry-box--dark {
+  background: linear-gradient(135deg, var(--brand-grad-a), var(--brand-grad-b));
+}
+.price-card.featured {
+  background: linear-gradient(160deg, var(--brand-grad-a), var(--surface) 60%);
+}
+.admin-entry p {
+  color: var(--brand-fg-dim);
+}
+
+/* Pinned pills use a dark translucent fill. Light mode only. */
+html[data-theme="light"] .hero-badge,
+html[data-theme="light"] .extras-row a {
+  background: rgba(229, 229, 242, 0.72);
+  border-color: var(--border);
+  color: var(--text-dim);
+}
+html[data-theme="light"] .extras-row a:hover {
+  background: rgba(89, 10, 10, 0.12);
+  color: var(--text);
+}
+
+/* Pinned yearly badge is #9090e0, which fails on a light surface. */
+html[data-theme="light"] .badge-yearly {
+  color: var(--code);
+}
+
