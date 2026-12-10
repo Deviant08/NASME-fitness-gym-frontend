@@ -138,3 +138,14 @@ html[data-theme="light"] .gym-name-nav { color: var(--text); }
 html[data-theme="light"] .admin-entry p { color: var(--text-dim); }
 html[data-theme="light"] .btn-outline { color: var(--text); border-color: var(--border); }
 html[data-theme="light"] #landing-page .nav-cta-group { display: flex; align-items: center; gap: 0.8rem; }
+
+/* Heroicons */
+.nav-icon { display: inline-flex; align-items: center; justify-content: center; width: 1.25em; flex: 0 0 auto; }
+.nav-icon .hi { width: 1.15em; height: 1.15em; }
+.service-icon.has-hi { font-size: 1rem; line-height: 0; margin-bottom: 1.2rem; }
+.service-icon .hi { width: 2.6rem; height: 2.6rem; }
+.entry-icon.has-hi { font-size: 1rem; line-height: 0; }
+.entry-icon .hi { width: 2.8rem; height: 2.8rem; }
+a.hi-link { display: inline-flex; align-items: center; gap: 0.45rem; }
+a.hi-link .hi { width: 1.05em; height: 1.05em; flex: 0 0 auto; }
+.equip-photo .hi { width: 36px; height: 36px; color: #fff; filter: drop-shadow(0 2px 6px rgba(0,0,0,.45)); }
