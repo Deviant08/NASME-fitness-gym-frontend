@@ -19,10 +19,16 @@ html, body {
   align-items: stretch;
 }
 
-#landing-page .ticker-bar {
-  width: 100%;
-  max-width: 100%;
-  margin: 0;
+/* Ticker bar + floating CTA removed per request */
+.ticker-bar,
+#ticker,
+.float-cta,
+#float-cta {
+  display: none !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
 
 #landing-page header.hero,
@@ -109,9 +115,101 @@ header.hero {
 }
 
 .equip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.4rem; }
-.equip-card { background: #13132b; border: 1px solid #2e2e5a; border-radius: 12px; overflow: hidden; }
+.equip-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
 .equip-photo { height: 140px; background-size: cover; background-position: center; display: flex; align-items: flex-end; padding: .6rem; }
 .eq-svg { width: 48px; height: 48px; filter: drop-shadow(0 2px 6px rgba(0,0,0,.4)); }
 .equip-body { padding: 1.2rem; }
 .equip-name { font-weight: 600; font-size: 1.5rem; }
-.equip-meta, .equip-status { color: #a09fbc; font-size: 1.2rem; margin-top: .3rem; }
+.equip-meta, .equip-status { color: var(--text-dim); font-size: 1.2rem; margin-top: .3rem; }
+
+/* Light mode landing overrides */
+/* !important: pinned style.css paints the hero with a dark gradient image.
+   This sheet cannot edit that file, and background-size on the hero above is already !important. */
+html[data-theme="light"] #landing-page header.hero,
+html[data-theme="light"] header.hero {
+  background-image: var(--hero-overlay), url(https://i.pinimg.com/736x/ce/b4/1d/ceb41df7737b5918904522051f1f56f5.jpg) !important;
+}
+html[data-theme="light"] .ticker-bar,
+html[data-theme="light"] .float-cta,
+html[data-theme="light"] #float-cta { display: none !important; }
+html[data-theme="light"] .nav_bar { background: rgba(229,229,242,0.92); border-color: var(--border); color: var(--text); backdrop-filter: blur(10px); }
+html[data-theme="light"] .nav_links a,
+html[data-theme="light"] .gym-name-nav { color: var(--text); }
+html[data-theme="light"] .admin-entry p { color: var(--text-dim); }
+html[data-theme="light"] .btn-outline { color: var(--text); border-color: var(--border); }
+html[data-theme="light"] #landing-page .nav-cta-group { display: flex; align-items: center; gap: 0.8rem; }
+
+/* Heroicons */
+.nav-icon { display: inline-flex; align-items: center; justify-content: center; width: 1.25em; flex: 0 0 auto; }
+.nav-icon .hi { width: 1.15em; height: 1.15em; }
+.service-icon.has-hi { font-size: 1rem; line-height: 0; margin-bottom: 1.2rem; }
+.service-icon .hi { width: 2.6rem; height: 2.6rem; }
+.entry-icon.has-hi { font-size: 1rem; line-height: 0; }
+.entry-icon .hi { width: 2.8rem; height: 2.8rem; }
+a.hi-link { display: inline-flex; align-items: center; gap: 0.45rem; }
+a.hi-link .hi { width: 1.05em; height: 1.05em; flex: 0 0 auto; }
+.equip-photo .hi { width: 36px; height: 36px; color: #fff; filter: drop-shadow(0 2px 6px rgba(0,0,0,.45)); }
+
+/* Pinned stylesheet sets these to var(--text) or a fixed white. Later rule, same specificity, so light mode keeps readable text on maroon. */
+.btn-maroon,
+.login-btn,
+.mob-trial-btn,
+.testi-avatar {
+  color: var(--on-brand);
+}
+
+/* Dark values of --brand-grad-a/b are the old maroon-dim and navy, so dark mode does not shift. */
+.admin-entry,
+.entry-box--dark {
+  background: linear-gradient(135deg, var(--brand-grad-a), var(--brand-grad-b));
+}
+.price-card.featured {
+  background: linear-gradient(160deg, var(--brand-grad-a), var(--surface) 60%);
+}
+.admin-entry p {
+  color: var(--brand-fg-dim);
+}
+
+/* Pinned pills use a dark translucent fill. Light mode only. */
+html[data-theme="light"] .hero-badge,
+html[data-theme="light"] .extras-row a {
+  background: rgba(229, 229, 242, 0.72);
+  border-color: var(--border);
+  color: var(--text-dim);
+}
+html[data-theme="light"] .extras-row a:hover {
+  background: rgba(89, 10, 10, 0.12);
+  color: var(--text);
+}
+
+/* Pinned yearly badge is #9090e0, which fails on a light surface. */
+html[data-theme="light"] .badge-yearly {
+  color: var(--code);
+}
+
+/* Light mode readability on the injected landing page */
+html[data-theme="light"] .hero-title,
+html[data-theme="light"] .section-title,
+html[data-theme="light"] .gym-name-nav {
+  color: var(--text);
+}
+html[data-theme="light"] .hero-sub,
+html[data-theme="light"] .section-sub,
+html[data-theme="light"] .nav_links a {
+  color: var(--text-dim);
+}
+html[data-theme="light"] .btn-outline {
+  color: var(--text);
+  border-color: var(--border);
+  background: rgba(229, 229, 242, 0.55);
+}
+html[data-theme="light"] .price-card,
+html[data-theme="light"] .service-card,
+html[data-theme="light"] .testi-card {
+  color: var(--text);
+}
+html[data-theme="light"] .price-period,
+html[data-theme="light"] .service-desc,
+html[data-theme="light"] .testi-text {
+  color: var(--text-dim);
+}

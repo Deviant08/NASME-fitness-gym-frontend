@@ -92,7 +92,14 @@
     });
   }
 
+  function removeLandingExtras() {
+    document.querySelectorAll('.ticker-bar, #ticker, .float-cta, #float-cta').forEach(function (el) {
+      el.remove();
+    });
+  }
+
   function wireLandingButtons() {
+    removeLandingExtras();
     applyStaffAccess();
     useSingleLoginSection();
     scrubPoolCopy();
@@ -120,6 +127,7 @@
     document.getElementById('mobile-nav-close')?.addEventListener('click', function () {
       document.getElementById('mobile-nav-drawer')?.classList.remove('open');
     });
+    if (typeof window.applyHeroIcons === 'function') window.applyHeroIcons(document);
   }
 
   function equipmentVisual(item) {
@@ -144,9 +152,11 @@
 
   function equipmentIcon(cat) {
     cat = (cat || '').toLowerCase();
-    if (cat.includes('cardio')) return '<svg viewBox="0 0 64 64" class="eq-svg"><rect x="6" y="36" width="52" height="8" rx="3" fill="#7a1010"/><rect x="10" y="18" width="30" height="18" rx="4" fill="#2e2e5a"/><circle cx="18" cy="48" r="6" fill="#f4f2f2"/><circle cx="46" cy="48" r="6" fill="#f4f2f2"/></svg>';
-    if (cat.includes('strength')) return '<svg viewBox="0 0 64 64" class="eq-svg"><rect x="6" y="26" width="10" height="12" rx="2" fill="#9090e0"/><rect x="48" y="26" width="10" height="12" rx="2" fill="#9090e0"/><rect x="16" y="30" width="32" height="4" fill="#f4f2f2"/></svg>';
-    return '<svg viewBox="0 0 64 64" class="eq-svg"><circle cx="20" cy="32" r="10" fill="#7a1010"/><circle cx="44" cy="32" r="10" fill="#7a1010"/><rect x="18" y="28" width="28" height="8" fill="#f4f2f2"/></svg>';
+    var name = 'wrench-screwdriver';
+    if (cat.includes('cardio')) name = 'fire';
+    else if (cat.includes('strength')) name = 'bolt';
+    if (typeof window.heroIcon === 'function') return window.heroIcon(name);
+    return '';
   }
 
   window.renderEquipment = function (data) {
@@ -178,6 +188,8 @@
     if (document.getElementById('landing-page')) {
       wireLandingButtons();
       showLanding();
+      if (typeof window.mountThemeToggles === 'function') window.mountThemeToggles();
+      if (typeof window.applyHeroIcons === 'function') window.applyHeroIcons(document);
       return;
     }
     try {
@@ -192,16 +204,18 @@
             const icon = card.querySelector('.service-icon');
             const name = card.querySelector('.service-name');
             const desc = card.querySelector('.service-desc');
-            if (icon) icon.textContent = '🥊';
-            if (name) name.textContent = 'BOXING STUDIO';
+                        if (name) name.textContent = 'BOXING STUDIO';
             if (desc) desc.textContent = 'Heavy bags, pads, and coach-led sessions for cardio, coordination, and confidence.';
           }
         });
+        landing.querySelectorAll('.ticker-bar, #ticker, .float-cta, #float-cta').forEach(function (el) { el.remove(); });
         current.replaceWith(landing);
       }
     } catch (e) {}
     wireLandingButtons();
     showLanding();
+    if (typeof window.mountThemeToggles === 'function') window.mountThemeToggles();
+    if (typeof window.applyHeroIcons === 'function') window.applyHeroIcons(document);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', injectOriginalLanding);

@@ -1,0 +1,117 @@
+/* Member portal layout. Colours come from theme-tokens.css. */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { font-size: 62.5%; }
+    body { font-family: var(--fb); background: var(--bg); color: var(--text); font-size: 1.4rem; min-height: 100vh; }
+    .hidden { display: none !important; }
+    #login-screen {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 2rem; background: radial-gradient(ellipse at top, var(--login-glow) 0%, var(--bg) 60%);
+    }
+    .login-card {
+      width: min(420px, 100%); background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--rl); padding: 2.8rem 2.4rem; box-shadow: var(--shadow);
+    }
+    .login-brand { font-family: var(--fd); font-size: 2.6rem; letter-spacing: 2px; text-align: center; margin-bottom: 0.4rem; }
+    .login-brand span { color: var(--maroon-lt); }
+    .login-sub { text-align: center; color: var(--text-dim); font-size: 1.3rem; margin-bottom: 2rem; }
+    .form-group { margin-bottom: 1.4rem; }
+    .form-group label { display:block; font-size: 1.15rem; color: var(--text-muted); margin-bottom: 0.4rem; }
+    .form-group input {
+      width: 100%; padding: 0.95em 1em; background: var(--surface2); border: 1px solid var(--border);
+      border-radius: var(--r); color: var(--text); font-family: var(--fb); font-size: 1.4rem;
+    }
+    .form-error { display: none; background: rgba(192,57,43,0.12); color: var(--danger); padding: 0.8em 1em; border-radius: var(--r); margin-bottom: 1rem; font-size: 1.25rem; }
+    .form-error.show { display: block; }
+    .btn-primary {
+      width: 100%; font-family: var(--fb); font-size: 1.35rem; font-weight: 600;
+      padding: 0.95em 1.6em; border: none; border-radius: var(--r); cursor: pointer;
+      background: var(--maroon); color: var(--on-brand);
+    }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-checkin {
+      width: 100%; margin-bottom: 2rem; font-family: var(--fb); font-size: 1.5rem; font-weight: 600;
+      padding: 1.1em 1.6em; border: none; border-radius: var(--rl); cursor: pointer;
+      background: linear-gradient(135deg, var(--maroon), var(--maroon-lt)); color: var(--on-brand);
+      box-shadow: 0 8px 24px rgba(89,10,10,0.35);
+    }
+    .btn-checkin:disabled { opacity: 0.55; cursor: not-allowed; }
+    .login-hint { margin-top: 1.4rem; font-size: 1.2rem; color: var(--text-muted); line-height: 1.5; text-align: center; }
+    .topbar {
+      background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 2.8rem; height: 6.4rem;
+      display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100;
+    }
+    .topbar-brand { font-family: var(--fd); font-size: 2.4rem; letter-spacing: 2px; }
+    .topbar-brand span { color: var(--maroon-lt); }
+    .topbar-right { display:flex; align-items:center; gap:1.6rem; }
+    .member-avatar {
+      width: 3.8rem; height: 3.8rem; border-radius: 50%;
+      background: linear-gradient(135deg, var(--maroon), var(--navy));
+      display: flex; align-items: center; justify-content: center; font-family: var(--fd); font-size: 1.6rem;
+      color: var(--on-brand);
+    }
+    .member-name-top { font-size:1.3rem; font-weight:600; }
+    .member-code-top { font-family:var(--fm); font-size:1rem; color:var(--text-muted); }
+    .btn-logout {
+      background: none; border: 1px solid var(--border); color: var(--text-dim);
+      font-family: var(--fb); font-size: 1.2rem; padding: 0.6em 1.4em; border-radius: var(--r); cursor: pointer;
+    }
+    .portal-main { max-width: 1100px; margin: 0 auto; padding: 3rem 2.4rem 5rem; }
+    .greeting { margin-bottom: 2rem; }
+    .greeting h1 { font-family: var(--fd); font-size: clamp(3rem, 5vw, 4.5rem); letter-spacing: 2px; line-height: 1; margin-bottom: 0.6rem; }
+    .greeting h1 em { color: var(--maroon-lt); font-style:normal; }
+    .greeting p { font-size: 1.4rem; color: var(--text-dim); }
+    .membership-card {
+      background: linear-gradient(135deg, var(--brand-grad-a) 0%, var(--brand-grad-b) 100%);
+      border: 1px solid rgba(89,10,10,0.4); border-radius: var(--rl);
+      padding: 2.8rem 3rem; margin-bottom: 2.4rem;
+      display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center;
+    }
+    .mc-label { font-family: var(--fm); font-size: 1rem; color: var(--brand-fg-dim); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.6rem; }
+    .mc-name { font-family: var(--fd); font-size: clamp(2.8rem, 4vw, 4rem); letter-spacing: 1px; line-height: 1; margin-bottom: 0.8rem; }
+    .mc-code { font-family: var(--fm); font-size: 1.3rem; color: var(--brand-fg-dim); }
+    .mc-right { text-align: right; }
+    .mc-plan { font-family: var(--fd); font-size: 2.8rem; letter-spacing: 1px; line-height: 1; margin-bottom: 0.6rem; }
+    .mc-joined { font-size: 1.2rem; color: var(--brand-fg-dim); }
+    .mc-status {
+      display: inline-block; padding: 0.4em 1.2em; border-radius: 2rem;
+      font-family: var(--fm); font-size: 1rem; font-weight: 600; letter-spacing: 1px;
+      text-transform: uppercase; margin-top: 0.8rem;
+    }
+    .mc-status.active { background:rgba(46,204,113,0.2); color:var(--success); }
+    .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem; margin-bottom: 2.4rem; }
+    .stat-mini { background: var(--surface); border: 1px solid var(--border); border-radius: var(--rl); padding: 1.8rem 2rem; }
+    .stat-mini-label { font-family: var(--fm); font-size: 1rem; color: var(--text-muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.8rem; }
+    .stat-mini-value { font-family: var(--fd); font-size: 2.6rem; color: var(--maroon-lt); line-height: 1; }
+    .stat-mini-sub { font-size: 1.1rem; color: var(--text-dim); margin-top: 0.4rem; }
+    .streak-bar-wrap { height: 6px; background: var(--surface2); border-radius: 3px; margin-top: 0.8rem; overflow: hidden; }
+    .streak-bar { height: 100%; background: linear-gradient(90deg, var(--maroon-lt), #e67e22); width: 0%; transition: width 0.3s; }
+    .streak-bar.active { background: linear-gradient(90deg, #2ecc71, #27ae60); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--rl); padding: 2.2rem; margin-bottom: 1.6rem; }
+    .card-title { font-family: var(--fd); font-size: 2rem; letter-spacing: 1px; margin-bottom: 1.6rem; }
+    table { width:100%; border-collapse:collapse; }
+    th { font-family: var(--fm); font-size: 1rem; color: var(--text-muted); letter-spacing: 2px; text-transform: uppercase; padding: 1rem 1.4rem; text-align: left; border-bottom: 1px solid var(--border); }
+    td { padding: 1.3rem 1.4rem; border-bottom: 1px solid var(--row-line); font-size: 1.3rem; color: var(--text-dim); }
+    .badge { display:inline-block; padding:3px 9px; border-radius:2px; font-family:var(--fm); font-size:1rem; font-weight:600; text-transform:uppercase; }
+    .badge-active { background:rgba(46,204,113,0.15); color:var(--success); }
+    .badge-pending { background:rgba(230,126,34,0.15); color:var(--warning); }
+    .alert { display:none; padding:1.2rem 1.8rem; border-radius:var(--r); font-size:1.3rem; margin-bottom:1.6rem; border-left:3px solid; }
+    .alert.show { display:flex; align-items:center; gap:1rem; }
+    .alert-success { background:rgba(46,204,113,0.08); color:var(--success); border-color:var(--success); }
+    .alert-error { background:rgba(192,57,43,0.08); color:var(--danger); border-color:var(--danger); }
+    .empty-state { text-align:center; padding:4rem 2rem; color:var(--text-muted); font-size:1.3rem; }
+    @media(max-width:900px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+    @media(max-width:640px) {
+      .membership-card { grid-template-columns:1fr; }
+      .mc-right { text-align:left; }
+      .stats-row { grid-template-columns:1fr; }
+      .topbar { padding:0 1.6rem; }
+      .portal-main { padding:2rem 1.6rem 5rem; }
+    }
+  
+    .membership-card,
+    .mc-name,
+    .mc-plan { color: var(--brand-fg); }
+    #sm-expires { font-size: 1.8rem; }
+    td.empty-cell { text-align: center; padding: 2rem; color: var(--text-muted); }
+    .txn-code { font-family: var(--fm); color: var(--code); }
+    .pay-amount { font-family: var(--fm); color: var(--success); }
