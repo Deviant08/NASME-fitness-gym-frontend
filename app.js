@@ -327,7 +327,6 @@ function fillMemberForm(m) {
   if (form.elements.expires_at && m.expires_at) {
     form.elements.expires_at.value = String(m.expires_at).slice(0, 10);
   }
-  // Leave amount empty on edit so that entering a value creates a NEW payment record
   if (form.elements.amount) form.elements.amount.value = '';
   if (form.elements.payment_method) form.elements.payment_method.value = 'Cash';
 }
@@ -377,7 +376,7 @@ async function saveMember(formData) {
     }
     Object.keys(formData).forEach(k => { if (formData[k] === '') delete formData[k]; });
     if (id) {
-      const json = await api('members.php?id=' + encodeURIComponent(id), 'PUT', formData);
+      await api('members.php?id=' + encodeURIComponent(id), 'PUT', formData);
       showToast('Member updated');
     } else {
       const json = await api('members.php', 'POST', formData);
@@ -404,8 +403,7 @@ function syncExpiresFromPlan() {
 function openModal(id) { document.getElementById(id)?.classList.add('open'); }
 function closeModal(id) { document.getElementById(id)?.classList.remove('open'); }
 
-// Wire up on load
-document.addEventListener('DOMContentLoaded', () => {
+function initApp() {
   checkSession();
   document.getElementById('login-btn')?.addEventListener('click', doLogin);
   document.getElementById('logout-btn')?.addEventListener('click', doLogout);
@@ -419,4 +417,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   document.getElementById('member-form')?.elements?.plan?.addEventListener('change', syncExpiresFromPlan);
   document.getElementById('member-form')?.elements?.start_date?.addEventListener('change', syncExpiresFromPlan);
-});
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp);
+else initApp();
