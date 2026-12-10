@@ -1,4 +1,4 @@
-const API_BASE = "https://nasme-fitness-gym-backend-production.up.railway.app/api";
+const API_BASE = "https://nasme-fitness-gym-backend.onrender.com/api";
 
 let currentUser = null;
 let currentPage = 'dashboard';
@@ -378,97 +378,45 @@ async function saveMember(formData) {
     Object.keys(formData).forEach(k => { if (formData[k] === '') delete formData[k]; });
     if (id) {
       const json = await api('members.php?id=' + encodeURIComponent(id), 'PUT', formData);
-      let msg = 'Member details updated';
-      if (json.txn_code) msg += ' · Payment ' + json.txn_code + ' recorded';
-      showToast(msg);
+      showToast('Member updated');
     } else {
-      if (!formData.full_name || !formData.phone || !formData.plan) {
-        showToast('Full name, phone and plan are required', 'error');
-        return;
-      }
-      if (!formData.amount || Number(formData.amount) <= 0) {
-        showToast('Please enter a valid payment amount', 'error');
-        return;
-      }
       const json = await api('members.php', 'POST', formData);
-      let msg = 'Member registered' + (json.member_code ? ' — ' + json.member_code : '');
-      if (json.txn_code) msg += ' · Payment ' + json.txn_code + ' recorded';
-      showToast(msg);
+      showToast((formData.full_name || 'Member') + ' registered' + (json.member_code ? ' — ' + json.member_code : ''));
     }
-    editingMemberId = null;
     closeModal('member-modal');
-    loadMembers();
-  } catch (e) { showToast(e.message || 'Could not save member', 'error'); }
+    loadMembers(document.getElementById('member-search')?.value.trim() || '');
+  } catch (e) { showToast(e.message || 'Save failed', 'error'); }
 }
 function computeExpiresClient(plan, start) {
-  if (!start) start = new Date().toISOString().slice(0, 10);
-  const d = new Date(start + 'T12:00:00');
-  const p = String(plan || 'Monthly').toLowerCase();
-  if (p.includes('day')) return start;
-  else if (p.includes('week')) d.setDate(d.getDate() + 7);
-  else if (p.includes('year')) d.setFullYear(d.getFullYear() + 1);
-  else d.setMonth(d.getMonth() + 1);
+  const d = new Date(start || new Date().toISOString().slice(0, 10));
+  if (plan === 'Daily') d.setDate(d.getDate() + 1);
+  else if (plan === 'Weekly') d.setDate(d.getDate() + 7);
+  else if (plan === 'Monthly') d.setMonth(d.getMonth() + 1);
+  else if (plan === 'Yearly') d.setFullYear(d.getFullYear() + 1);
   return d.toISOString().slice(0, 10);
 }
 function syncExpiresFromPlan() {
-  const plan = document.getElementById('member-plan')?.value;
-  const start = document.getElementById('member-start-date')?.value;
-  const exp = document.getElementById('member-expires-at');
-  if (exp && plan) exp.value = computeExpiresClient(plan, start);
+  const form = document.getElementById('member-form');
+  if (!form || !form.elements.plan || !form.elements.expires_at) return;
+  const start = form.elements.start_date?.value || new Date().toISOString().slice(0, 10);
+  form.elements.expires_at.value = computeExpiresClient(form.elements.plan.value, start);
 }
 function openModal(id) { document.getElementById(id)?.classList.add('open'); }
 function closeModal(id) { document.getElementById(id)?.classList.remove('open'); }
-function initApp() {
-  $$('.nav-item[data-page]').forEach(item => item.addEventListener('click', () => navigate(item.dataset.page)));
-  document.getElementById('logout-btn')?.addEventListener('click', doLogout);
-  document.getElementById('back-to-site')?.addEventListener('click', showLanding);
+
+// Wire up on load
+document.addEventListener('DOMContentLoaded', () => {
+  checkSession();
   document.getElementById('login-btn')?.addEventListener('click', doLogin);
-  document.getElementById('login-pass')?.addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
-  document.getElementById('login-user')?.addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
-  document.getElementById('login-member-code')?.addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
-  document.getElementById('login-member-phone')?.addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
-  document.querySelectorAll('#login-role-toggle .role-pill').forEach(btn => {
-    btn.addEventListener('click', () => setLoginRole(btn.dataset.role));
-  });
-  document.getElementById('open-login')?.addEventListener('click', openLogin);
-  document.getElementById('close-login')?.addEventListener('click', () => document.getElementById('login-overlay')?.classList.add('hidden'));
-  document.getElementById('add-member-btn')?.addEventListener('click', () => openMemberForm(null));
+  document.getElementById('logout-btn')?.addEventListener('click', doLogout);
+  document.querySelectorAll('.nav-item').forEach(n => n.addEventListener('click', () => navigate(n.dataset.page)));
+  document.getElementById('member-search')?.addEventListener('input', e => loadMembers(e.target.value.trim()));
+  document.getElementById('btn-add-member')?.addEventListener('click', () => openMemberForm(null));
   document.getElementById('member-form')?.addEventListener('submit', e => {
     e.preventDefault();
     const fd = Object.fromEntries(new FormData(e.target).entries());
     saveMember(fd);
   });
-  document.getElementById('preview-edit-btn')?.addEventListener('click', () => {
-    closeModal('member-preview-modal');
-    if (previewMember) openMemberForm(previewMember);
-  });
-  document.getElementById('add-staff-btn')?.addEventListener('click', () => openModal('staff-modal'));
-  document.getElementById('staff-form')?.addEventListener('submit', async e => {
-    e.preventDefault();
-    const fd = Object.fromEntries(new FormData(e.target).entries());
-    try {
-      await api('staff.php', 'POST', fd);
-      closeModal('staff-modal');
-      showToast('Staff account created');
-      loadStaff();
-      e.target.reset();
-    } catch (err) { showToast(err.message, 'error'); }
-  });
-  document.querySelectorAll('[data-close-modal]').forEach(btn => {
-    btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
-  });
-  document.getElementById('member-plan')?.addEventListener('change', syncExpiresFromPlan);
-  document.getElementById('member-start-date')?.addEventListener('change', syncExpiresFromPlan);
-  document.getElementById('member-search')?.addEventListener('input', e => loadMembers(e.target.value.trim()));
-  document.querySelectorAll('#member-status-filters .filter-pill').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('#member-status-filters .filter-pill').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      memberStatusFilter = btn.dataset.status || '';
-      loadMembers(document.getElementById('member-search')?.value.trim() || '');
-    });
-  });
-  checkSession();
-}
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp);
-else initApp();
+  document.getElementById('member-form')?.elements?.plan?.addEventListener('change', syncExpiresFromPlan);
+  document.getElementById('member-form')?.elements?.start_date?.addEventListener('change', syncExpiresFromPlan);
+});
