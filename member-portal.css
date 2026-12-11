@@ -1,1 +1,15 @@
-PLACEHOLDER
+@import url("https://cdn.jsdelivr.net/gh/Deviant08/NASME-fitness-gym-frontend@92ad09b/member-portal.css");
+
+/* Theme-aware logos */
+.login-brand.brand-logo { display: flex; justify-content: center; margin-bottom: 0.8rem; }
+.login-brand.brand-logo img { height: 72px; width: auto; max-width: 260px; object-fit: contain; }
+.login-brand.brand-logo .logo-on-light { display: none; }
+.login-brand.brand-logo .logo-on-dark { display: block; }
+html[data-theme="light"] .login-brand.brand-logo .logo-on-light { display: block; }
+html[data-theme="light"] .login-brand.brand-logo .logo-on-dark { display: none; }
+.topbar-brand.brand-logo { display: inline-flex; align-items: center; line-height: 0; }
+.topbar-brand.brand-logo img { height: 40px; width: auto; max-width: 200px; object-fit: contain; }
+.topbar-brand.brand-logo .logo-on-light { display: none; }
+.topbar-brand.brand-logo .logo-on-dark { display: block; }
+html[data-theme="light"] .topbar-brand.brand-logo .logo-on-light { display: block; }
+html[data-theme="light"] .topbar-brand.brand-logo .logo-on-dark { display: none; }
