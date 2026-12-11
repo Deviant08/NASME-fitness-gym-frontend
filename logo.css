@@ -1,34 +1,83 @@
-/* NASME brand logos — theme-aware */
-.brand-logo { display: inline-flex; align-items: center; line-height: 0; }
+/* NASME brand logos — theme-aware, no white box */
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+}
 .brand-logo img {
   height: 40px;
   width: auto;
   max-width: 220px;
   object-fit: contain;
   display: block;
+  background: transparent !important;
+  /* PNGs shipped with a solid white canvas — blend it out */
 }
-.brand-logo .logo-on-light { display: none; }
-.brand-logo .logo-on-dark { display: block; }
+/* Dark artwork (black wordmark) on light UI */
+.brand-logo .logo-on-light {
+  display: none;
+  mix-blend-mode: multiply;
+}
+/* Light artwork (white/grey wordmark) on dark UI */
+.brand-logo .logo-on-dark {
+  display: block;
+  mix-blend-mode: screen;
+}
 html[data-theme="light"] .brand-logo .logo-on-light { display: block; }
 html[data-theme="light"] .brand-logo .logo-on-dark { display: none; }
 
-.nav_uno { display: flex; align-items: center; gap: 0.8rem; }
+.nav_uno {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  background: transparent;
+}
 .nav_uno .brand-logo img,
 .nav_uno .logo_img {
   height: 42px;
   max-width: 210px;
+  background: transparent !important;
 }
 .nav_uno.has-logo-img .gym-name-nav { display: none; }
 
 .sidebar-brand.brand-logo,
-.sidebar-logo.brand-logo { padding: 1.4rem 1.4rem; }
+.sidebar-logo.brand-logo {
+  padding: 1.4rem 1.4rem;
+  background: transparent !important;
+}
 .sidebar-brand.brand-logo img,
-.sidebar-logo.brand-logo img { height: 48px; max-width: 190px; }
+.sidebar-logo.brand-logo img {
+  height: 48px;
+  max-width: 190px;
+}
 
 .footer-brand.brand-logo img { height: 48px; max-width: 220px; }
-.lpl-brand.brand-logo { margin-bottom: 0.6rem; }
+.lpl-brand.brand-logo { margin-bottom: 0.6rem; background: transparent !important; }
 .lpl-brand.brand-logo img { height: 56px; max-width: 240px; }
 
-.login-brand.brand-logo { display: flex; justify-content: center; margin-bottom: 0.8rem; }
+.login-brand.brand-logo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.8rem;
+  background: transparent !important;
+}
 .login-brand.brand-logo img { height: 72px; max-width: 260px; }
 .topbar-brand.brand-logo img { height: 40px; max-width: 200px; }
+
+/* Login / portal logo pairs (same blend rules) */
+.login-brand.brand-logo .logo-on-light,
+.topbar-brand.brand-logo .logo-on-light {
+  display: none;
+  mix-blend-mode: multiply;
+}
+.login-brand.brand-logo .logo-on-dark,
+.topbar-brand.brand-logo .logo-on-dark {
+  display: block;
+  mix-blend-mode: screen;
+}
+html[data-theme="light"] .login-brand.brand-logo .logo-on-light,
+html[data-theme="light"] .topbar-brand.brand-logo .logo-on-light { display: block; }
+html[data-theme="light"] .login-brand.brand-logo .logo-on-dark,
+html[data-theme="light"] .topbar-brand.brand-logo .logo-on-dark { display: none; }
