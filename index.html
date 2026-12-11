@@ -1,1 +1,44 @@
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NASME GYM — Management System</title>
+  <link rel="icon" type="image/png" href="Assets/Light%20version.png" />
+  <script>
+  (function(){
+    var SRC = 'https://cdn.jsdelivr.net/gh/Deviant08/NASME-fitness-gym-frontend@25dde53/index.html';
+    fetch(SRC,{cache:'no-store'}).then(function(r){return r.text()}).then(function(html){
+      html = html.replace(
+        '<link rel="stylesheet" href="theme-toggle.css" />',
+        '<link rel="stylesheet" href="theme-toggle.css" />\n  <link rel="stylesheet" href="logo.css" />'
+      );
+      if (html.indexOf('rel="icon"') === -1) {
+        html = html.replace(
+          '<title>NASME GYM — Management System</title>',
+          '<title>NASME GYM — Management System</title>\n  <link rel="icon" type="image/png" href="Assets/Light%20version.png" />'
+        );
+      }
+      var logoHeader = '<span class="brand brand-logo" aria-label="NASME GYM">' +
+        '<img class="logo-on-dark" src="Assets/Header%20dark.png" alt="NASME GYM" />' +
+        '<img class="logo-on-light" src="Assets/Header%20light.png" alt="NASME GYM" />' +
+        '</span>';
+      var logoSide = '<div class="sidebar-brand brand-logo" aria-label="NASME GYM">' +
+        '<img class="logo-on-dark" src="Assets/Header%20dark.png" alt="NASME GYM" />' +
+        '<img class="logo-on-light" src="Assets/Header%20light.png" alt="NASME GYM" />' +
+        '</div>';
+      html = html.replace('<div class="brand">NASME <span>GYM</span></div>', logoHeader);
+      html = html.replace('<div class="sidebar-brand">NASME <span>GYM</span></div>', logoSide);
+      document.open();
+      document.write(html);
+      document.close();
+    }).catch(function(e){
+      document.body.innerHTML = '<p style="font-family:sans-serif;padding:2rem">Failed to load NASME app. '+e+'</p>';
+    });
+  })();
+  </script>
+</head>
+<body>
+  <p style="font-family:system-ui,sans-serif;padding:2rem;color:#888">Loading NASME GYM…</p>
+</body>
+</html>
